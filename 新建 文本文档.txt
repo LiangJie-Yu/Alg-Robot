@@ -1,0 +1,46 @@
+# ========== Obsidian 规则 ==========
+# 窗口布局，每次打开软件都会变，极易冲突
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+# 缓存
+.obsidian/Cache/
+.obsidian/.metadata.json
+# 社区插件本体 + 插件内部数据（重点，消除你现在一大堆插件变更）
+.obsidian/plugins/
+# 自动回收箱
+.trash/
+
+# 如果以后你想同步主题/快捷键，可以放开下面几行注释（删掉 #）
+# !.obsidian/app.json
+# !.obsidian/appearance.json
+# !.obsidian/hotkeys.json
+# !.obsidian/core-plugins.json
+
+# ========== 嵌入式、FPGA、PCB、EDA 临时文件 ==========
+*.log
+*.bak
+*.tmp
+*.swp
+*.vcd
+*.bit
+*.sof
+*.hex
+*.elf
+*.map
+*.o
+*.d
+build/
+Output/
+Debug/
+Release/
+.Xilinx/
+.quartus/
+# 嘉立创、KiCad 自动备份、锁定文件
+*autosave*
+*.lck
+
+# ========== 系统 & 编辑器垃圾 ==========
+Thumbs.db
+ehthumbs.db
+.DS_Store
+._*

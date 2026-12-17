@@ -1,0 +1,174 @@
+/* Perun for Obsidian. Colors come from Obsidian's own variables, so the controls follow its theme;
+   the circuits themselves are drawn in a Perun theme (plugin settings). */
+
+.perun-block {
+  position: relative;
+  margin: var(--size-4-2) 0;
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.perun-canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.perun-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-top: var(--border-width) solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.perun-open {
+  margin-left: auto;
+  font-size: var(--font-ui-small);
+}
+
+.perun-bar .clickable-icon.is-active {
+  color: var(--interactive-accent);
+}
+
+/* the circuit's sliders and the two speeds, under the bar */
+.perun-controls {
+  display: none;
+  padding: var(--size-4-2) var(--size-4-3);
+  border-top: var(--border-width) solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.perun-controls.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+/* one row each: name, slider, value; every row the same columns, so the sliders line up */
+.perun-control {
+  display: grid;
+  grid-template-columns: 10em minmax(4em, 1fr) 11ch;
+  align-items: center;
+  gap: var(--size-4-3);
+  font-size: var(--font-ui-small);
+}
+
+.perun-control-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input[type='range'].perun-control-slider {
+  width: 100%;
+  margin: 0;
+}
+
+/* fixed width so the slider doesn't shift as the value changes (owner's rule, CLAUDE.md) */
+.perun-control-value {
+  font-family: var(--font-monospace);
+  white-space: pre;
+  min-width: 11ch;
+  text-align: right;
+}
+
+/* an embedded .circuit file: no frame of Obsidian's around the circuit's own border */
+.internal-embed.perun-embed {
+  display: block;
+}
+
+.perun-picture {
+  display: none;
+  width: 100%;
+}
+
+.perun-error {
+  padding: var(--size-4-2) var(--size-4-3);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+}
+
+/* printing and PDF export: a sharp still picture instead of the canvas and its controls */
+@media print {
+  .perun-canvas,
+  .perun-bar,
+  .perun-controls,
+  .perun-controls.is-open {
+    display: none;
+  }
+
+  .perun-picture {
+    display: block;
+  }
+}
+
+/* a .circuit file: the editor fills the tab */
+/* a circuit file's tab and a block's tab */
+.view-content.perun-editor {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* desktop: keep the editor's bottom row (the time readout) clear of Obsidian's status bar, which
+   floats over the bottom right corner of the main area */
+body:not(.is-mobile) .mod-root .view-content.perun-editor {
+  padding-bottom: calc(var(--status-bar-font-size, 12px) * 2.25);
+}
+
+/* phones and tablets: keep the editor's controls clear of Obsidian's floating navigation bar.
+   While the keyboard is open the bar slides away under it, so the room goes back to the editor
+   (any keyboard height times 1000 takes the whole reserve). Keeping it squeezed the editor on an
+   iPhone to a strip at the top, over a blank band: the bottom inset that --navbar-bottom-offset
+   reads seems to grow by the keyboard's height there. */
+.is-mobile.is-floating-nav .view-content.perun-editor {
+  padding-bottom: max(
+    0px,
+    calc(var(--navbar-height) + var(--navbar-bottom-offset) - var(--keyboard-height) * 1000)
+  );
+}
+
+/* a phone on its side is short of height: the editor's own bar names the circuit and has its menus,
+   so Obsidian's title bar above it goes (the navigation bar below stays). Obsidian pads the left
+   of its views for the camera cutout; when the cutout is on the right, keep the editor clear of it
+   there (EditorFrame.fitNotch). */
+@media (orientation: landscape) {
+  .is-phone
+    .workspace-leaf-content:is([data-type='perun-circuit'], [data-type='perun-block'])
+    > .view-header {
+    display: none;
+  }
+
+  .is-phone
+    .mod-root
+    .workspace-leaf-content:is([data-type='perun-circuit'], [data-type='perun-block'])
+    > .view-content.perun-editor {
+    margin-top: var(--safe-area-inset-top);
+  }
+
+  .is-phone .view-content.perun-editor.perun-notch-right {
+    padding-right: var(--safe-area-inset-right);
+  }
+}
+
+.perun-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* a switch, push button or logic input under the pointer can be clicked */
+.perun-canvas.is-over-switch {
+  cursor: pointer;
+}
+
+/* records the circuit text had that couldn't be read (the editor's "skipped" notice) */
+.perun-skipped {
+  padding: var(--size-4-1) var(--size-4-2);
+  border-top: var(--border-width) solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
